@@ -429,8 +429,8 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
       <span class="netchip" id="netChip" hidden>오프라인</span>
     </div>
     <div class="pillrow">
-      <span class="pill live"><i class="dotlive"></i>업데이트 <b>11.27 23:28</b></span>
-      <span class="pill">진행 중 <b>4</b> · 완료 <b>7</b></span>
+      <span class="pill live"><i class="dotlive"></i>업데이트 <b>11.27 23:57</b></span>
+      <span class="pill">진행 중 <b>3</b> · 완료 <b>8</b></span>
     </div>
   </header>
 
@@ -445,29 +445,10 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
     <section class="panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress">
       <div class="lead">
         <span class="lead-ico">💜</span>
-        <span>지금은 <b>네 가지 일</b>이 진행 중이에요. 블로그 2건은 검수만 남았고, 나머지는 사진·업로드·심사 결과를 기다리는 중이에요.</span>
+        <span>지금은 <b>세 가지 일</b>이 진행 중이에요. 블로그 2건은 발행까지 끝났고, 남은 일은 사진·업로드·심사 결과를 기다리는 중이에요.</span>
       </div>
 
-      <h2 class="sec-title"><span>지금 하는 일</span><em>4</em></h2>
-
-      <article class="card">
-        <div class="card-top">
-          <span class="emoji">📝</span>
-          <div style="min-width:0">
-            <h3>네이버 블로그 2건 상세보강</h3>
-            <p class="note">임시저장까지 끝났고, 마지막 검수만 남았어요.</p>
-          </div>
-          <span class="chip wait">발행 대기</span>
-        </div>
-        <ul class="facts">
-          <li>맘노코 방풍커버 <b>1,341자</b> · 사진 6장</li>
-          <li>그린핑거 세정티슈 <b>1,128자</b> · 사진 5장</li>
-        </ul>
-        <div class="progress">
-          <div class="bar" role="img" aria-label="임시저장 완료, 발행 대기"><i style="width:92%"></i></div>
-          <div class="cap"><span>임시저장 완료</span><span>발행만 남음</span></div>
-        </div>
-      </article>
+      <h2 class="sec-title"><span>지금 하는 일</span><em>3</em></h2>
 
       <article class="card sky">
         <div class="card-top">
@@ -519,8 +500,14 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
         </div>
       </article>
 
-      <h2 class="sec-title"><span>최근 완료</span><em>7</em></h2>
+      <h2 class="sec-title"><span>최근 완료</span><em>8</em></h2>
       <ol class="timeline">
+        <li>
+          <div class="tl-main">
+            <p class="t">쇼핑커넥트 블로그 2건 발행 완료</p>
+            <p class="d">맘노코 유모차 방풍커버 · 그린핑거 데일리 클린 세정티슈</p>
+          </div><time>오늘 23:56</time>
+        </li>
         <li>
           <div class="tl-main">
             <p class="t">네이버 블로그 2건 상세보강 · 임시저장</p>
@@ -583,10 +570,10 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
         <span><b>확인하거나 결정할 일</b>만 모았어요. 체크는 이 폰에만 저장되고, 옆의 복사 버튼을 누르면 바로 부탁할 문구가 복사돼요.</span>
       </div>
       <div class="todo-head">
-        <div class="ring" id="todoRing" style="--p:0%"><span id="todoRingTxt">0/5</span></div>
+        <div class="ring" id="todoRing" style="--p:0%"><span id="todoRingTxt">0/4</span></div>
         <div class="txt">
           <b>앞으로 할 일</b>
-          <small id="todoHint">5개 중 0개 끝냈어요</small>
+          <small id="todoHint">4개 중 0개 끝냈어요</small>
         </div>
       </div>
       <ul class="todo-list" id="todoList"></ul>
@@ -604,7 +591,7 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
     </section>
 
     <div class="foot">
-      <p>이 화면은 <b>2026년 11월 27일 23:28</b> 기준 업무 상태예요. 그 뒤에 끝난 일은 다음 업데이트에 반영돼요.</p>
+      <p>이 화면은 <b>2026년 11월 27일 23:57</b> 기준 업무 상태예요. 그 뒤에 끝난 일은 다음 업데이트에 반영돼요.</p>
       <p>모몽가 테마 · 하단 탭으로 네 가지 화면을 오갈 수 있어요.</p>
       <details>
         <summary>홈 화면에 앱으로 추가하기</summary>
@@ -923,7 +910,6 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
   /* ── 앞으로 할 일 ── */
   var TODO_KEY = 'deuni.momonga.todos.v1';
   var TODOS = [
-    { id:'blog', title:'블로그 임시저장 2건 검수 후 발행', meta:'임시저장 완료 · 발행만 남음', copy:'블로그 임시저장 2건 검수하고 발행해줘' },
     { id:'review3', title:'네이버 쇼핑 3차 일반 리뷰 44건', meta:'11/28 14:00 자동 진행', copy:'3차 일반 리뷰 44건 진행 상황 알려줘' },
     { id:'baby', title:'네이버 육아용품 리뷰 22건', meta:'사진 대기 · 포인트·이벤트 대상 5건', copy:'육아용품 리뷰 22건 사진 올리는 순서 정리해줘' },
     { id:'miri', title:'미리캔버스 20개 심사 결과 확인', meta:'확인 후 나머지 10개 자동 제출', copy:'미리캔버스 심사 결과 확인해서 알려줘' },
