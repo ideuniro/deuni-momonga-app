@@ -429,8 +429,8 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
       <span class="netchip" id="netChip" hidden>오프라인</span>
     </div>
     <div class="pillrow">
-      <span class="pill live"><i class="dotlive"></i>업데이트 <b>11.28 00:02</b></span>
-      <span class="pill">진행 중 <b>3</b> · 완료 <b>8</b></span>
+      <span class="pill live"><i class="dotlive"></i>업데이트 <b>11.28 00:15</b></span>
+      <span class="pill">진행 중 <b>3</b> · 완료 <b>9</b></span>
     </div>
   </header>
 
@@ -445,7 +445,7 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
     <section class="panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress">
       <div class="lead">
         <span class="lead-ico">💜</span>
-        <span>지금은 <b>세 가지 일</b>이 진행 중이에요. 맘노코 글은 발행을 마쳤고 그린핑거 글은 예약발행으로 걸어 뒀어요. 남은 일은 사진·업로드·심사 결과를 기다리는 중이에요.</span>
+        <span>지금은 <b>세 가지 일</b>이 진행 중이에요. 맘노코 글은 발행을 마쳤고 그린핑거 글은 예약발행으로 걸어 뒀어요. 남은 일은 사진을 보내고 심사 결과를 기다리는 중이에요.</span>
       </div>
 
       <h2 class="sec-title"><span>지금 하는 일</span><em>3</em></h2>
@@ -490,18 +490,24 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
           <span class="emoji">🐰</span>
           <div style="min-width:0">
             <h3>OGQ '하토의 맛집 리뷰' 26종</h3>
-            <p class="note">제작·등록·파일 전달까지 끝났고, PC에서 드래그 업로드만 남았어요.</p>
+            <p class="note">26종 모두 심사 제출을 마쳤고, 승인 결과만 기다리고 있어요.</p>
           </div>
-          <span class="chip wait">업로드 대기</span>
+          <span class="chip wait">승인 대기</span>
         </div>
         <div class="progress">
-          <div class="bar" role="img" aria-label="제작 완료, 업로드 대기"><i style="width:85%"></i></div>
-          <div class="cap"><span>26종 제작 완료</span><span>PC 업로드 대기</span></div>
+          <div class="bar" role="img" aria-label="26종 심사 제출 완료, 승인 대기"><i style="width:100%"></i></div>
+          <div class="cap"><span>26종 심사 제출 완료</span><span>승인 대기 중</span></div>
         </div>
       </article>
 
-      <h2 class="sec-title"><span>최근 완료</span><em>8</em></h2>
+      <h2 class="sec-title"><span>최근 완료</span><em>9</em></h2>
       <ol class="timeline">
+        <li>
+          <div class="tl-main">
+            <p class="t">OGQ '하토의 맛집 리뷰' 26종 심사 제출 완료</p>
+            <p class="d">PC에서 26종 업로드하고 심사까지 제출했어요</p>
+          </div><time>11.28 00:14</time>
+        </li>
         <li>
           <div class="tl-main">
             <p class="t">맘노코 방풍커버 블로그 발행 완료</p>
@@ -570,10 +576,10 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
         <span><b>확인하거나 결정할 일</b>만 모았어요. 체크는 이 폰에만 저장되고, 옆의 복사 버튼을 누르면 바로 부탁할 문구가 복사돼요.</span>
       </div>
       <div class="todo-head">
-        <div class="ring" id="todoRing" style="--p:0%"><span id="todoRingTxt">0/4</span></div>
+        <div class="ring" id="todoRing" style="--p:0%"><span id="todoRingTxt">0/3</span></div>
         <div class="txt">
           <b>앞으로 할 일</b>
-          <small id="todoHint">4개 중 0개 끝냈어요</small>
+          <small id="todoHint">3개 중 0개 끝냈어요</small>
         </div>
       </div>
       <ul class="todo-list" id="todoList"></ul>
@@ -591,7 +597,7 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
     </section>
 
     <div class="foot">
-      <p>이 화면은 <b>2026년 11월 28일 00:02</b> 기준 업무 상태예요. 그 뒤에 끝난 일은 다음 업데이트에 반영돼요.</p>
+      <p>이 화면은 <b>2026년 11월 28일 00:15</b> 기준 업무 상태예요. 그 뒤에 끝난 일은 다음 업데이트에 반영돼요.</p>
       <p>모몽가 테마 · 하단 탭으로 네 가지 화면을 오갈 수 있어요.</p>
       <details>
         <summary>홈 화면에 앱으로 추가하기</summary>
@@ -912,8 +918,7 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
   var TODOS = [
     { id:'review3', title:'네이버 쇼핑 3차 일반 리뷰 44건', meta:'11/28 14:00 자동 진행', copy:'3차 일반 리뷰 44건 진행 상황 알려줘' },
     { id:'baby', title:'네이버 육아용품 리뷰 22건', meta:'사진 대기 · 포인트·이벤트 대상 5건', copy:'육아용품 리뷰 22건 사진 올리는 순서 정리해줘' },
-    { id:'miri', title:'미리캔버스 20개 심사 결과 확인', meta:'확인 후 나머지 10개 자동 제출', copy:'미리캔버스 심사 결과 확인해서 알려줘' },
-    { id:'ogq', title:"OGQ '하토' 26종 PC에서 드래그 업로드", meta:'파일 준비 완료', copy:'OGQ 하토 26종 업로드하는 방법 알려줘' }
+    { id:'miri', title:'미리캔버스 20개 심사 결과 확인', meta:'확인 후 나머지 10개 자동 제출', copy:'미리캔버스 심사 결과 확인해서 알려줘' }
   ];
   function loadState(){
     try {

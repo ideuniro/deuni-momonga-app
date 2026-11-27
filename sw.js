@@ -2,7 +2,7 @@
    - 앱 껍데기(HTML·아이콘·manifest)를 미리 저장해 오프라인에서도 열립니다.
    - 페이지 이동은 네트워크 우선, 실패하면 저장해 둔 화면을 보여 줍니다.
    - 아이콘·이미지는 캐시 우선이라 두 번째 실행부터 빠릅니다. */
-const VERSION = 'deuni-momonga-v1.0.2';
+const VERSION = 'deuni-momonga-v1.0.3';
 const CORE_CACHE = VERSION + '-core';
 const FONT_CACHE = VERSION + '-fonts';
 
