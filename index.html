@@ -677,6 +677,9 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
     });
   });
   setTab((location.hash || '').replace('#',''), {silent:true});
+  window.addEventListener('hashchange', function(){
+    setTab((location.hash || '').replace('#',''), {silent:true});
+  });
 
   /* ── 토스트 ── */
   var toastEl = document.getElementById('toast');
