@@ -429,8 +429,8 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
       <span class="netchip" id="netChip" hidden>오프라인</span>
     </div>
     <div class="pillrow">
-      <span class="pill live"><i class="dotlive"></i>업데이트 <b>11.28 00:15</b></span>
-      <span class="pill">진행 중 <b>3</b> · 완료 <b>9</b></span>
+      <span class="pill live"><i class="dotlive"></i>업데이트 <b>11.28 10:16</b></span>
+      <span class="pill">진행 중 <b>3</b> · 완료 <b>10</b></span>
     </div>
   </header>
 
@@ -500,8 +500,14 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
         </div>
       </article>
 
-      <h2 class="sec-title"><span>최근 완료</span><em>9</em></h2>
+      <h2 class="sec-title"><span>최근 완료</span><em>10</em></h2>
       <ol class="timeline">
+        <li>
+          <div class="tl-main">
+            <p class="t">쇼핑커넥트 육아템 블로그 자동화 중단</p>
+            <p class="d">매주 월·목 리스트업 예약을 멈추고 업무센터에 반영했어요</p>
+          </div><time>11.28 10:15</time>
+        </li>
         <li>
           <div class="tl-main">
             <p class="t">OGQ '하토의 맛집 리뷰' 26종 심사 제출 완료</p>
@@ -565,7 +571,7 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
         <span class="lead-ico">⏰</span>
         <span>정해진 시간에 <b>알아서 돌아가는 일</b>이에요. 다음 실행까지 남은 시간은 이 화면에서 실시간으로 계산돼요.</span>
       </div>
-      <h2 class="sec-title"><span>실행 중</span><em id="runningCount">6</em></h2>
+      <h2 class="sec-title"><span>실행 중</span><em id="runningCount">5</em></h2>
       <div class="auto-list" id="autoList"></div>
     </section>
 
@@ -597,7 +603,7 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
     </section>
 
     <div class="foot">
-      <p>이 화면은 <b>2026년 11월 28일 00:15</b> 기준 업무 상태예요. 그 뒤에 끝난 일은 다음 업데이트에 반영돼요.</p>
+      <p>이 화면은 <b>2026년 11월 28일 10:16</b> 기준 업무 상태예요. 그 뒤에 끝난 일은 다음 업데이트에 반영돼요.</p>
       <p>모몽가 테마 · 하단 탭으로 네 가지 화면을 오갈 수 있어요.</p>
       <details>
         <summary>홈 화면에 앱으로 추가하기</summary>
@@ -793,10 +799,11 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
     },
     {
       icon:'🍼', title:'쇼핑커넥트 육아템 리스트업',
-      desc:'육아템 후보 5~6개를 골라 가격·수수료까지 비교해 보여줘요.',
-      human:'매주 월·목 10:00',
+      desc:'육아템 후보 5~6개를 골라 가격·수수료까지 비교하던 자동화예요. 11/28에 중단했어요.',
+      human:'2026-11-28 중단 · 원래 매주 월·목 10:00',
       scheme:{type:'weekly', days:[1,4], at:[10,0]},
-      copy:'이번 주 쇼핑커넥트 육아템 후보 보여줘'
+      copy:'쇼핑커넥트 육아템 자동화 다시 시작해줘',
+      paused:true, statusLabel:'중단됨', nextLabel:'중단'
     },
     {
       icon:'💉', title:'예방접종·영유아검진 알림',
@@ -878,11 +885,11 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
               '<h3>' + a.title + '</h3>' +
               '<p class="desc">' + a.desc + '</p>' +
             '</div>' +
-            (a.paused ? '<span class="chip pause">일시중지</span>' : '<span class="chip done">실행 중</span>') +
+            (a.paused ? '<span class="chip pause">' + (a.statusLabel || '일시중지') + '</span>' : '<span class="chip done">실행 중</span>') +
           '</div>' +
           '<div class="when">' + CLOCK_SVG +
             '<span class="cad">' + a.human + '</span>' +
-            '<span class="next">' + (a.paused ? '쉬는 중' : (next ? untilLabel(next, now) : '완료')) + '</span>' +
+            '<span class="next">' + (a.paused ? (a.nextLabel || '쉬는 중') : (next ? untilLabel(next, now) : '완료')) + '</span>' +
           '</div>' +
           (a.paused ? '' : '<p class="nx">' + nxText + '</p>') +
           sched +
@@ -989,7 +996,7 @@ details.sched li b{color:#7C6FB8;font-weight:800;flex:0 0 62px}
     { cat:'shop', icon:'🚚', title:'주문·배송 확인', desc:'이번 주 주문한 것들의 배송 상태를 봐요.', copy:'이번 주 주문한 것들 배송 상태 확인해줘' },
     { cat:'shop', icon:'↩️', title:'반품·교환 문의', desc:'반품할 상품을 찾아 절차를 도와요.', copy:'반품해야 할 상품 있으면 처리 도와줘' },
 
-    { cat:'blog', icon:'✍️', title:'블로그 글 초안', desc:'주제만 주면 말투에 맞춰 초안을 써요.', copy:'이번 주 쇼핑커넥트 육아템으로 블로그 초안 써줘' },
+    { cat:'blog', icon:'✍️', title:'블로그 글 초안', desc:'주제만 주면 말투에 맞춰 초안을 써요.', copy:'이번 주 육아템으로 블로그 초안 써줘' },
     { cat:'blog', icon:'🔍', title:'임시저장 검수·발행', desc:'오탈자·이미지·링크를 확인해 발행 준비를 해요.', copy:'블로그 임시저장 글 오탈자랑 이미지 확인해줘' },
     { cat:'blog', icon:'📈', title:'인스타 팔로워 정리', desc:'맞팔 현황을 보고 다음에 팔로우할 계정을 추려요.', copy:'인스타 맞팔 정리하고 다음에 팔로우할 계정 추려줘' },
     { cat:'blog', icon:'🎴', title:'카드뉴스·문구', desc:'이번 주 올릴 짧은 문구와 카드뉴스 안을 만들어요.', copy:'이번 주 올릴 카드뉴스 문구 5개 만들어줘' },
