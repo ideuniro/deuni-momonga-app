@@ -161,18 +161,17 @@ body.night .room-img picture.room-night{display:block}
 .spot:focus-visible{outline:3px solid #FFF6E6;outline-offset:2px;box-shadow:0 0 0 5px var(--oak)}
 .spot .pin{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-  font-size:17px;line-height:1;
-  background:rgba(255,252,246,.82);
-  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
-  border:1.5px solid rgba(255,253,248,.9);
-  box-shadow:0 5px 14px rgba(80,50,25,.32),0 0 0 5px rgba(255,251,245,.26);
+  width:10px;height:10px;border-radius:50%;display:block;
+  font-size:0;line-height:0;color:transparent;overflow:hidden;
+  background:rgba(255,250,240,.92);
+  border:1.5px solid rgba(139,94,60,.45);
+  box-shadow:0 1px 5px rgba(80,50,25,.35),0 0 0 3px rgba(255,251,245,.28);
   transition:transform .18s;
 }
-.spot:hover .pin{transform:translate(-50%,-50%) scale(1.08)}
+.spot:hover .pin{transform:translate(-50%,-50%) scale(1.25)}
 .spot .pin::after{
-  content:"";position:absolute;inset:-9px;border-radius:50%;
-  border:2px solid rgba(255,251,245,.62);animation:ring 2.8s ease-out infinite;
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:1.5px solid rgba(255,251,245,.55);animation:ring 2.8s ease-out infinite;
 }
 .spot[data-i="1"] .pin::after{animation-delay:.6s}
 .spot[data-i="2"] .pin::after{animation-delay:1.1s}
@@ -469,8 +468,8 @@ body.night .lblbtn[aria-pressed="true"]{background:#C9A177;border-color:#C9A177;
 body.night .room-time{background:var(--honey-soft);border-color:#4A3F2C;color:#E7C580}
 body.night .room-img{background:#10141A}
 body.night .room-glare{background:radial-gradient(90% 60% at 78% 8%,rgba(150,180,255,.12),rgba(150,180,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.22))}
-body.night .spot .pin{background:rgba(31,37,47,.82);border-color:rgba(255,246,230,.34);box-shadow:0 5px 16px rgba(0,0,0,.55),0 0 0 5px rgba(255,255,255,.06)}
-body.night .spot .pin::after{border-color:rgba(235,201,163,.35)}
+body.night .spot .pin{background:rgba(255,226,158,.92);border-color:rgba(255,248,230,.65);box-shadow:0 0 8px rgba(255,205,110,.6),0 0 0 3px rgba(255,230,170,.2)}
+body.night .spot .pin::after{border-color:rgba(255,224,155,.35)}
 body.night .spot .lbl{background:rgba(31,37,47,.97);border-color:#3A424E;color:#EDCCA6}
 body.night .spot-chip{border-color:#333B47;background:#1F252F;color:var(--body)}
 body.night .spot-chip:hover{background:var(--oak-soft);border-color:#4A3A2C;color:var(--oak-deep)}
