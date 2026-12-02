@@ -767,6 +767,13 @@ window.addEventListener('hashchange', function(){
   setTab((location.hash || '').replace('#',''), {silent:true});
 });
 
+
+function objParticle(word){
+  var c = word.charCodeAt(word.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return '을';
+  return ((c - 0xAC00) % 28 === 0) ? '를' : '을';
+}
+
 var toastEl = document.getElementById('toast');
 var toastTimer = null;
 function toast(msg){
@@ -1359,7 +1366,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.hot[data-go]'), functio
     var name = btn.getAttribute('data-name');
     setTab(tab, {noScroll:true});
     window.scrollTo({top:0, behavior:'auto'});
-    toast('📂 ' + name + '을 열었어요');
+    toast('📂 ' + name + objParticle(name) + ' 열었어요');
     if (target){
       setTimeout(function(){
         var el = document.getElementById(target);
