@@ -1,18 +1,25 @@
 {
-  "name": "듀니 업무센터",
+  "name": "듀니 업무센터 v2.0",
   "short_name": "듀니",
-  "description": "모몽가와 함께 보는 오늘의 업무 정리 — 진행·완료, 자동화, 앞으로 할 일, 할 수 있는 일.",
+  "description": "모몽가의 도트 픽셀 비서실 — 진행·완료, 자동화, 앞으로 할 일, 할 수 있는 일을 한 방에서.",
   "lang": "ko",
   "dir": "ltr",
   "id": "/deuni-momonga-app/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "portrait",
-  "theme_color": "#EAE4FA",
-  "background_color": "#F7F5FF",
-  "categories": ["productivity", "lifestyle"],
+  "theme_color": "#3A3355",
+  "background_color": "#191530",
+  "categories": [
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -39,14 +46,26 @@
       "short_name": "진행",
       "description": "지금 하는 일과 최근 완료한 일",
       "url": "./#progress",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "앞으로 할 일",
       "short_name": "할 일",
       "description": "확인하거나 결정할 일",
       "url": "./#todo",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
