@@ -1,7 +1,7 @@
 {
-  "name": "듀니 업무센터 v2.0",
+  "name": "듀니 업무센터 v3.0",
   "short_name": "듀니",
-  "description": "모몽가의 도트 픽셀 비서실 — 진행·완료, 자동화, 앞으로 할 일, 할 수 있는 일을 한 방에서.",
+  "description": "모몽가의 현대식 1평 오피스 — 낮과 밤, 지금 하는 일, 자동화, 앞으로 할 일, 할 수 있는 일을 한 방에서.",
   "lang": "ko",
   "dir": "ltr",
   "id": "/deuni-momonga-app/",
@@ -14,8 +14,8 @@
     "browser"
   ],
   "orientation": "portrait",
-  "theme_color": "#3A3355",
-  "background_color": "#191530",
+  "theme_color": "#FFFBF5",
+  "background_color": "#FFFBF5",
   "categories": [
     "productivity",
     "lifestyle"
