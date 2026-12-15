@@ -525,8 +525,8 @@ body.night .todo-head .ring span{color:var(--ink)}
 
 @media (min-width:820px){
   main{padding-left:24px;padding-right:24px}
-  #nowCards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  #nowCards .card{margin-bottom:0}
+  /* 카드 본문이 좁아지지 않도록 지금 하는 일은 한 줄에 한 장 */
+  #nowCards .card{margin-bottom:11px}
   .stats{grid-template-columns:repeat(4,1fr)}
   .auto-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .todo-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
