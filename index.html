@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFBF5" id="themeColor">
 <meta name="color-scheme" content="light">
-<title>듀니 업무센터 v3.0.14 · 1평 오피스</title>
+<title>듀니 업무센터 v3.0.15 · 1평 오피스</title>
 <meta name="description" content="모몽가의 현대식 1평 오피스 — 낮과 밤, 지금 하는 일, 자동화, 앞으로 할 일, 할 수 있는 일을 한 방에서.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -161,12 +161,16 @@ main{flex:1;padding:14px 14px calc(var(--tab-h) + 30px + env(safe-area-inset-bot
 .bubble-top.pop{animation:pop .24s ease}
 @keyframes pop{0%{transform:scale(.988)}60%{transform:scale(1.01)}100%{transform:scale(1)}}
 
-.room-img{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px rgba(139,94,60,.08)}
-.room-img picture{display:block}
-.room-img picture.room-night{display:none}
-body.night .room-img picture.room-day{display:none}
-body.night .room-img picture.room-night{display:block}
-.room-img img{display:block;width:100%;height:auto;touch-action:manipulation}
+.room-img{position:relative;border-radius:20px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px rgba(139,94,60,.08);aspect-ratio:1/1}
+.room-img picture,.room-img video{display:block;margin:0;width:100%;height:100%;object-fit:cover;touch-action:manipulation}
+/* 모션(루프 영상) 기본값 · 정지 이미지는 움직임 줄이기 설정에서만 */
+.room-img .still{display:none}
+.room-img .motion{display:block}
+.room-img.no-motion .still{display:block}
+.room-img.no-motion .motion{display:none}
+/* 낮/밤: 정지 이미지와 영상 모두 같은 규칙으로 전환 */
+body:not(.night) .room-img .room-night{display:none}
+body.night .room-img .room-day{display:none}
 .room-glare{
   position:absolute;inset:0;pointer-events:none;border-radius:20px;
   background:radial-gradient(90% 60% at 78% 8%,rgba(255,244,214,.35),rgba(255,244,214,0) 55%),
@@ -572,7 +576,7 @@ h1,h2,h3,.tb-txt h1,.sec-title h2,.card h3,.auto h3,.tool h3{font-weight:700;let
       <h1>듀니 업무센터</h1>
       <p id="tbSub">모몽가의 1평 오피스 · 12.15 22:00 기준</p>
     </div>
-    <span class="ver">v3.0.14</span>
+    <span class="ver">v3.0.15</span>
   </header>
 
   <main>
@@ -596,17 +600,27 @@ h1,h2,h3,.tb-txt h1,.sec-title h2,.card h3,.auto h3,.tool h3{font-weight:700;let
           <span class="tap-dot" aria-hidden="true">톡</span>
         </button>
 
-        <div class="room-img">
-          <picture class="room-day">
+        <div class="room-img" id="roomImg">
+          <picture class="room-day still">
             <source srcset="office_day.webp" type="image/webp">
             <img src="office_day.png" width="1100" height="1100"
                  alt="따뜻한 우드톤 현대식 한 평 오피스의 낮 풍경. 창밖에 도시가 보이고, 모몽가가 가운데 책상에서 노트북을 두드리고 있어요. 벽에는 달력과 시계, 오른쪽에는 책장이 있어요.">
           </picture>
-          <picture class="room-night">
+          <picture class="room-night still">
             <source srcset="office_night.webp" type="image/webp">
             <img src="office_night.png" width="1100" height="1100"
                  alt="같은 한 평 오피스의 밤 풍경. 창밖은 도시 야경이고, 스탠드 불빛 아래 모몽가가 노트북을 두드리고 있어요.">
           </picture>
+          <video class="room-day motion" id="vidDay" autoplay loop muted playsinline preload="auto"
+                 poster="office_day.png" width="1100" height="1100" role="img"
+                 aria-label="따뜻한 우드톤 현대식 한 평 오피스의 낮 풍경. 창밖에 도시가 보이고, 모몽가가 가운데 책상에서 노트북을 두드리고 있어요. 벽에는 달력과 시계, 오른쪽에는 책장이 있어요.">
+            <source src="office_day_loop.mp4" type="video/mp4">
+          </video>
+          <video class="room-night motion" id="vidNight" autoplay loop muted playsinline preload="metadata"
+                 poster="office_night.png" width="1100" height="1100" role="img"
+                 aria-label="같은 한 평 오피스의 밤 풍경. 창밖은 도시 야경이고, 스탠드 불빛 아래 모몽가가 노트북을 두드리고 있어요.">
+            <source src="office_night_loop.mp4" type="video/mp4">
+          </video>
           <div class="room-glare" aria-hidden="true"></div>
 
           <button type="button" class="spot" data-i="0" data-go="progress" data-target="sec-today" data-name="모몽가" data-say="1"
@@ -632,7 +646,7 @@ h1,h2,h3,.tb-txt h1,.sec-title h2,.card h3,.auto h3,.tool h3{font-weight:700;let
 
           <button type="button" class="spot" data-i="3" data-go="progress" data-target="sec-done" data-name="모던 책장"
                   style="left:84%;top:36%"
-                  aria-label="모던 책장 — 최근 완료 일지 140건 보기">
+                  aria-label="모던 책장 — 최근 완료 일지 141건 보기">
             <span class="pin" aria-hidden="true">📚</span>
             <span class="lbl">모던 책장</span>
           </button>
@@ -742,7 +756,7 @@ h1,h2,h3,.tb-txt h1,.sec-title h2,.card h3,.auto h3,.tool h3{font-weight:700;let
 
     <div class="foot">
       <p><b>2026년 12월 15일 22:00</b> 기준 업무 상태예요. 그 뒤에 끝난 일은 다음 업데이트에 들어가요.</p>
-      <p>모몽가 미니어처 비서실 v3.0.14 · 제목 스위트·본문 카페24 써라운드에어 · 하단 탭으로 네 화면을 오갈 수 있어요.</p>
+      <p>모몽가 미니어처 비서실 v3.0.15 · 제목 스위트·본문 카페24 써라운드에어 · 하단 탭으로 네 화면을 오갈 수 있어요.</p>
       <details>
         <summary>홈 화면에 앱으로 추가하기</summary>
         <ol>
@@ -894,6 +908,7 @@ var NOW = [
 
 /* ── 최근 완료 일지 ── */
 var DONE = [
+  ['12.15 22:25','업무센터 v3.0.15 · 비서실 낮·밤 모션 적용','낮·밤 3.6초 무이음새 루프 영상으로 모몽가 눈깜빡임·스탠드 불빛을 살림 · 구역 핫스팟 그대로 · 움직임 줄이기면 정지 이미지 · 캐시 v3.0.15'],
   ['12.15 21:59','업무센터 v3.0.14 · 폰트 교체·배포','제목 스위트(SUITE)·본문 카페24 써라운드에어를 앱 안에 넣어 @font-face로 연결 · 캐시 v3.0.14'],
   ['12.15 21:49','미니앱 4종 → 2종 정리','수익화·작업 보드 → 듀니네 작업실 · 블로그·제휴 수익·구독·용량·생활 삭제 · 이후 업무센터에만 반영'],
   ['12.15 21:46','크몽 #912269 수정·재승인 요청','주소창 blog.naver.com 제거·공정위 문구 추가·블로그명 삭제 · 승인 대기 영업일 7일'],
@@ -1564,11 +1579,34 @@ function isNightHour(now){
 }
 var manualTheme = false;
 var themeBtn = document.getElementById('themeBtn');
+/* 비서실 모션: 낮·밤 루프 영상을 지금 모드에 맞는 것만 재생, 움직임 줄이기 설정이면 정지 이미지 */
+var roomBox = document.getElementById('roomImg');
+var roomVids = roomBox ? roomBox.querySelectorAll('video.motion') : [];
+var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+function syncRoomMotion(){
+  if (!roomBox) return;
+  var on = roomVids.length > 0 && !(reduceQuery && reduceQuery.matches);
+  roomBox.classList.toggle('no-motion', !on);
+  var night = document.body.classList.contains('night');
+  for (var i = 0; i < roomVids.length; i++){
+    var v = roomVids[i];
+    var active = v.classList.contains('room-night') === night;
+    if (on && active){
+      if (v.paused){
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function(){});
+      }
+    } else if (!v.paused){
+      v.pause();
+    }
+  }
+}
 function applyTheme(night){
   document.body.classList.toggle('night', night);
   var tc = document.getElementById('themeColor');
   if (tc) tc.setAttribute('content', night ? '#171C24' : '#FFFBF5');
   if (themeBtn) themeBtn.textContent = night ? '☀️ 낮 미리보기' : '🌙 밤 미리보기';
+  syncRoomMotion();
 }
 function syncTheme(){
   if (manualTheme) return;
@@ -1588,6 +1626,16 @@ function tickClock(){
 }
 tickClock();
 setInterval(tickClock, 30000);
+syncRoomMotion();
+if (reduceQuery){
+  var onReduceChange = function(){ syncRoomMotion(); };
+  if (reduceQuery.addEventListener) reduceQuery.addEventListener('change', onReduceChange);
+  else if (reduceQuery.addListener) reduceQuery.addListener(onReduceChange);
+}
+document.addEventListener('visibilitychange', function(){
+  if (!document.hidden && !roomBox) return;
+  if (!document.hidden) syncRoomMotion();
+});
 
 /* ════════════════════════════════════════════
    설치 안내 · 서비스워커 · 시작
