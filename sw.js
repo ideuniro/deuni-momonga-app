@@ -1,7 +1,9 @@
 /* 듀니 업무센터 · 모몽가 PWA 서비스 워커
    - 앱 껍데기(HTML·아이콘·manifest)를 미리 저장해 오프라인에서도 열립니다.
    - 페이지 이동은 네트워크 우선, 실패하면 저장해 둔 화면을 보여 줍니다.
-   - 아이콘·이미지는 캐시 우선이라 두 번째 실행부터 빠릅니다. */
+   - 아이콘·이미지는 캐시 우선이라 두 번째 실행부터 빠릅니다.
+   - 미리 저장은 cache 'reload'로 받아, 브라우저 HTTP 캐시에 남은 옛 영상이
+     새 버전에 다시 담기는 일이 없게 합니다. */
 const VERSION = 'deuni-momonga-v3.0.16';
 const CORE_CACHE = VERSION + '-core';
 const FONT_CACHE = VERSION + '-fonts';
@@ -29,7 +31,9 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CORE_CACHE)
       .then((cache) => Promise.all(
-        CORE.map((url) => cache.add(url).catch(() => null))
+        CORE.map((url) => fetch(new Request(url, { cache: 'reload' }))
+          .then((res) => (res && res.ok ? cache.put(url, res) : null))
+          .catch(() => null))
       ))
       .then(() => self.skipWaiting())
   );
