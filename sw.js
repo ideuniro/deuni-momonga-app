@@ -2,7 +2,7 @@
    - 앱 껍데기(HTML·아이콘·manifest)를 미리 저장해 오프라인에서도 열립니다.
    - 페이지 이동은 네트워크 우선, 실패하면 저장해 둔 화면을 보여 줍니다.
    - 아이콘·이미지는 캐시 우선이라 두 번째 실행부터 빠릅니다. */
-const VERSION = 'deuni-momonga-v3.0.13';
+const VERSION = 'deuni-momonga-v3.0.14';
 const CORE_CACHE = VERSION + '-core';
 const FONT_CACHE = VERSION + '-fonts';
 
@@ -18,7 +18,9 @@ const CORE = [
   './office_day.png',
   './office_night.png',
   './office_day.webp',
-  './office_night.webp'
+  './office_night.webp',
+  './fonts/SUITE-Bold.woff2',
+  './fonts/Cafe24SsurroundAir.woff'
 ];
 
 self.addEventListener('install', (event) => {
