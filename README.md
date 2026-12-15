@@ -11,6 +11,7 @@
 | `manifest.json` | 앱 이름·아이콘·테마 색 (설치 조건) |
 | `sw.js` | 오프라인·설치 지원 서비스 워커 |
 | `icons/` | 앱 아이콘 (192·512·maskable·apple-touch) |
+| `office_day_loop.mp4` · `office_night_loop.mp4` | 비서실 낮·밤 부메랑 루프 (1100×1100, 4.9167초 118프레임, 무음, faststart) — 만드는 법은 `downloads/momonga_motion/README.md` |
 
 ## 업무 상태 갱신하기
 
@@ -19,6 +20,11 @@
 3. 커밋 후 `main`에 푸시하면 GitHub Pages에 그대로 반영됩니다.
 
 `자동화` 탭의 다음 실행 시각은 방문자의 시계를 기준으로 계산되므로, 자동화가 바뀌지 않으면 손대지 않아도 됩니다.
+
+## 영상·이미지를 바꿀 때
+
+`sw.js`는 CORE 목록을 `fetch(new Request(url, { cache: 'reload' }))`로 미리 저장합니다. 브라우저 HTTP 캐시(10분)에 남은 옛 파일이 새 버전에 다시 담기는 것을 막기 위한 것이라, 이 부분은 `cache.add()`로 되돌리지 마세요.
+영상 주소(`index.html`의 `?v=3016`)는 캐시를 한 번 더 끊는 표식입니다. 영상을 새로 갈아 끼우면 이 숫자도 함께 올립니다.
 
 ## 개인정보
 
